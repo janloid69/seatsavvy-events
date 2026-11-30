@@ -121,6 +121,17 @@
       "seller": "TicketNet",
       "sale": "2026-12-05",
       "saleLabel": "General sale Dec 5, 12 PM"
+    },
+    {
+      "id": "fiba-womens-asia-cup-cebu-2027",
+      "name": "FIBA Women's Asia Cup 2027 (Gilas Pilipinas Women host)",
+      "dates": "2027-07-11|2027-07-18",
+      "label": "Jul 11-18, 2027",
+      "venue": "SM Seaside Arena, Cebu City",
+      "cat": "Sports",
+      "seller": "TBA",
+      "sale": "TBA",
+      "saleLabel": "Sale date not announced yet"
     }
   ]
 }
