@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "events": [
     {
       "id": "carmelle-unleashed-2027",
@@ -18,6 +18,17 @@
       "dates": "2027-01-30|2027-01-31",
       "label": "Jan 30-31, 2027",
       "venue": "Philippine Sports Stadium, Bulacan",
+      "cat": "Concert",
+      "seller": "TBA",
+      "sale": "TBA",
+      "saleLabel": "Sale date not announced yet"
+    },
+    {
+      "id": "nina-sings-valera-2027",
+      "name": "Nina Sings Valera",
+      "dates": "2027-02-05",
+      "label": "Feb 5, 2027",
+      "venue": "Newport Performing Arts Theater, Pasay",
       "cat": "Concert",
       "seller": "TBA",
       "sale": "TBA",
