@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "events": [
     {
       "id": "genz-heartthrobs-2027",
@@ -11,6 +11,17 @@
       "seller": "TicketNet",
       "sale": "TBA",
       "saleLabel": "Listed on TicketNet (selling countdown up) · Sale date not announced yet"
+    },
+    {
+      "id": "philippine-womens-open-2027",
+      "name": "Philippine Women's Open 2027 (WTA 125 tennis)",
+      "dates": "2027-01-25|2027-01-30",
+      "label": "Jan 25-30, 2027",
+      "venue": "Rizal Memorial Tennis Center, Manila",
+      "cat": "Sports",
+      "seller": "TBA",
+      "sale": "TBA",
+      "saleLabel": "Sale date not announced yet"
     },
     {
       "id": "carmelle-unleashed-2027",
@@ -121,17 +132,6 @@
       "seller": "TicketWorld",
       "sale": "2026-12-07",
       "saleLabel": "UnionBank presale Dec 1-4 · Waitlist sale Dec 5, 10 AM · General sale Dec 7"
-    },
-    {
-      "id": "peter-hook-manila-2027",
-      "name": "Peter Hook & The Light: Joy Division & New Order Live (Manila)",
-      "dates": "2027-05-13",
-      "label": "May 13, 2027",
-      "venue": "The Filinvest Tent, Alabang, Muntinlupa",
-      "cat": "Concert",
-      "seller": "TBA",
-      "sale": "TBA",
-      "saleLabel": "Sale date not announced yet (DMC Philippines to post ticket details)"
     },
     {
       "id": "craig-david-manila-2027",
