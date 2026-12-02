@@ -2,6 +2,17 @@
   "updated": "2026-12-02",
   "events": [
     {
+      "id": "genz-heartthrobs-2027",
+      "name": "GEN Z HEARTTHROBS: Kelvin Miranda, Anton Vinzon & Michael Sager (Pre-Valentine Concert)",
+      "dates": "2027-01-15",
+      "label": "Jan 15, 2027",
+      "venue": "New Frontier Theater, QC",
+      "cat": "Concert",
+      "seller": "TicketNet",
+      "sale": "TBA",
+      "saleLabel": "Listed on TicketNet (selling countdown up) · Sale date not announced yet"
+    },
+    {
       "id": "carmelle-unleashed-2027",
       "name": "CARMELLE: Unleashed! Concert",
       "dates": "2027-01-29",
@@ -41,9 +52,9 @@
       "label": "Feb 13, 2027",
       "venue": "New Frontier Theater, QC",
       "cat": "Concert",
-      "seller": "TBA",
+      "seller": "TicketNet",
       "sale": "TBA",
-      "saleLabel": "Sale date not announced yet"
+      "saleLabel": "Sale date not announced yet (TicketNet; L-Squared Productions to post schedule)"
     },
     {
       "id": "gilas-cebu-2027",
