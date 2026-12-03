@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "events": [
     {
       "id": "genz-heartthrobs-2027",
@@ -66,6 +66,17 @@
       "seller": "TicketNet",
       "sale": "TBA",
       "saleLabel": "Sale date not announced yet (TicketNet; L-Squared Productions to post schedule)"
+    },
+    {
+      "id": "silent-sanctuary-anak-ng-fuchsia-2027",
+      "name": "Silent Sanctuary: Anak ng Fuchsia (20th Anniversary Valentine's Concert)",
+      "dates": "2027-02-13",
+      "label": "Feb 13, 2027",
+      "venue": "SM Mall of Asia Arena, Pasay",
+      "cat": "Concert",
+      "seller": "Ticketmaster PH",
+      "sale": "2026-12-08",
+      "saleLabel": "General sale Dec 8, 12 PM (ticketmaster.ph & SM Tickets box offices)"
     },
     {
       "id": "gilas-cebu-2027",
