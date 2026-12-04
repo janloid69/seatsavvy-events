@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "events": [
     {
       "id": "genz-heartthrobs-2027",
@@ -99,6 +99,17 @@
       "seller": "TBA",
       "sale": "TBA",
       "saleLabel": "Sale date not announced yet"
+    },
+    {
+      "id": "minami-manila-2027",
+      "name": "Minami: Timesick Traveler 2027 Tour in Manila",
+      "dates": "2027-03-13",
+      "label": "Mar 13, 2027",
+      "venue": "SKYDOME, SM North EDSA, QC",
+      "cat": "Concert",
+      "seller": "SM Ticketmaster",
+      "sale": "2027-01-16",
+      "saleLabel": "Presented by PULP Live World · General sale Jan 16, 2027, 12 PM (ticketmaster.ph)"
     },
     {
       "id": "exo-kase-silent-city-manila-2027",
