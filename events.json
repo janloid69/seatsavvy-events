@@ -2,17 +2,6 @@
   "updated": "2026-12-05",
   "events": [
     {
-      "id": "genz-heartthrobs-2027",
-      "name": "GEN Z HEARTTHROBS: Kelvin Miranda, Anton Vinzon & Michael Sager (Pre-Valentine Concert)",
-      "dates": "2027-01-15",
-      "label": "Jan 15, 2027",
-      "venue": "New Frontier Theater, QC",
-      "cat": "Concert",
-      "seller": "TicketNet",
-      "sale": "TBA",
-      "saleLabel": "Listed on TicketNet (selling countdown up) · Sale date not announced yet"
-    },
-    {
       "id": "philippine-womens-open-2027",
       "name": "Philippine Women's Open 2027 (WTA 125 tennis)",
       "dates": "2027-01-25|2027-01-30",
@@ -22,17 +11,6 @@
       "seller": "TBA",
       "sale": "TBA",
       "saleLabel": "Sale date not announced yet"
-    },
-    {
-      "id": "carmelle-unleashed-2027",
-      "name": "CARMELLE: Unleashed! Concert",
-      "dates": "2027-01-29",
-      "label": "Jan 29, 2027",
-      "venue": "New Frontier Theater, QC",
-      "cat": "Concert",
-      "seller": "TicketNet",
-      "sale": "TBA",
-      "saleLabel": "Listed on TicketNet (selling countdown up) · Sale date not announced yet"
     },
     {
       "id": "iu-bulacan-2027",
@@ -55,6 +33,17 @@
       "seller": "TicketNet",
       "sale": "2026-12-11",
       "saleLabel": "NCTzen WISH membership presale Dec 10, 12 PM · General sale Dec 11, 12 PM"
+    },
+    {
+      "id": "queen-flash-manila-2027",
+      "name": "QUEEN FLASH: A Tribute to Queen (Valentine's concert)",
+      "dates": "2027-02-13",
+      "label": "Feb 13, 2027",
+      "venue": "New Frontier Theater, QC",
+      "cat": "Concert",
+      "seller": "TicketNet",
+      "sale": "TBA",
+      "saleLabel": "Presented by L-Squared Productions · Sale date not announced yet"
     },
     {
       "id": "silent-sanctuary-anak-ng-fuchsia-2027",
@@ -112,6 +101,17 @@
       "saleLabel": "Sale date not announced yet"
     },
     {
+      "id": "frozen-musical-manila-2027",
+      "name": "Disney's Frozen The Broadway Musical (Manila)",
+      "dates": "2027-04-01|2027-04-30",
+      "label": "Apr 2027 (exact dates TBA)",
+      "venue": "Proscenium Theater, Rockwell, Makati",
+      "cat": "Family & Shows",
+      "seller": "TBA",
+      "sale": "TBA",
+      "saleLabel": "Presented by 9 Works Theatrical · Sale date not announced yet"
+    },
+    {
       "id": "playback-fest-manila-2027",
       "name": "Playback Punk, Rock & Emo Music Festival (Yellowcard, We The Kings, Trevor McNevan) – Manila",
       "dates": "2027-04-23",
@@ -132,6 +132,17 @@
       "seller": "Ticketmaster PH",
       "sale": "2026-12-05",
       "saleLabel": "Festival presale Dec 5, 10-11:59 AM · General sale Dec 5, 12 PM"
+    },
+    {
+      "id": "kailangan-kita-musical-2027",
+      "name": "Kailangan Kita: An Ogie Alcasid Musical",
+      "dates": "2027-05-01|2027-05-31",
+      "label": "May 2027 (exact dates TBA)",
+      "venue": "Newport Performing Arts Theater, Pasay",
+      "cat": "Family & Shows",
+      "seller": "TicketWorld",
+      "sale": "TBA",
+      "saleLabel": "TicketWorld waitlist open · Sale date not announced yet"
     },
     {
       "id": "moulin-rouge-manila-2027",
