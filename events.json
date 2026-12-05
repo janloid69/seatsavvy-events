@@ -112,28 +112,6 @@
       "saleLabel": "Presented by 9 Works Theatrical · Sale date not announced yet"
     },
     {
-      "id": "playback-fest-manila-2027",
-      "name": "Playback Punk, Rock & Emo Music Festival (Yellowcard, We The Kings, Trevor McNevan) – Manila",
-      "dates": "2027-04-23",
-      "label": "Apr 23, 2027",
-      "venue": "SM Mall of Asia Arena, Pasay",
-      "cat": "Festival",
-      "seller": "Ticketmaster PH",
-      "sale": "2026-12-05",
-      "saleLabel": "Festival presale Dec 5, 10-11:59 AM · General sale Dec 5, 12 PM"
-    },
-    {
-      "id": "playback-fest-cebu-2027",
-      "name": "Playback Punk, Rock & Emo Music Festival (Yellowcard, We The Kings, Trevor McNevan) – Cebu",
-      "dates": "2027-04-24",
-      "label": "Apr 24, 2027",
-      "venue": "Waterfront Cebu City Hotel & Casino, Cebu City",
-      "cat": "Festival",
-      "seller": "Ticketmaster PH",
-      "sale": "2026-12-05",
-      "saleLabel": "Festival presale Dec 5, 10-11:59 AM · General sale Dec 5, 12 PM"
-    },
-    {
       "id": "kailangan-kita-musical-2027",
       "name": "Kailangan Kita: An Ogie Alcasid Musical",
       "dates": "2027-05-01|2027-05-31",
@@ -154,17 +132,6 @@
       "seller": "TicketWorld",
       "sale": "2026-12-07",
       "saleLabel": "UnionBank presale Dec 1-4 · Waitlist sale Dec 5, 10 AM · General sale Dec 7, 10 AM"
-    },
-    {
-      "id": "craig-david-manila-2027",
-      "name": "Craig David: Born To Do It World Tour (Manila)",
-      "dates": "2027-05-31",
-      "label": "May 31, 2027",
-      "venue": "Smart Araneta Coliseum, QC",
-      "cat": "Concert",
-      "seller": "TicketNet",
-      "sale": "2026-12-05",
-      "saleLabel": "General sale Dec 5, 12 PM"
     },
     {
       "id": "fiba-womens-asia-cup-cebu-2027",
