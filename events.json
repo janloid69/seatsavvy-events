@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "events": [
     {
       "id": "philippine-womens-open-2027",
@@ -55,6 +55,17 @@
       "seller": "Ticketmaster PH",
       "sale": "2026-12-08",
       "saleLabel": "General sale Dec 8, 12 PM (ticketmaster.ph & SM Tickets box offices)"
+    },
+    {
+      "id": "rep-amadeus-2027",
+      "name": "Repertory Philippines: Amadeus (REP 90th season opener)",
+      "dates": "2027-02-19|2027-03-07",
+      "label": "Feb 19-Mar 7, 2027",
+      "venue": "REP Eastwood Theater, QC",
+      "cat": "Family & Shows",
+      "seller": "Repertory Philippines",
+      "sale": "TBA",
+      "saleLabel": "2027 season passes available by Dec 10 · Single-ticket sale date not announced yet"
     },
     {
       "id": "gilas-cebu-2027",
@@ -151,6 +162,17 @@
       "label": "Jul 11-18, 2027",
       "venue": "SM Seaside Arena, Cebu City",
       "cat": "Sports",
+      "seller": "TBA",
+      "sale": "TBA",
+      "saleLabel": "Sale date not announced yet"
+    },
+    {
+      "id": "alikabok-musical-2027",
+      "name": "Alikabok: The Ryan Cayabyab Musical (Full House Theater Company)",
+      "dates": "2027-08-01|2027-08-31",
+      "label": "Aug 2027 (exact dates TBA)",
+      "venue": "Newport Performing Arts Theater, Pasay",
+      "cat": "Family & Shows",
       "seller": "TBA",
       "sale": "TBA",
       "saleLabel": "Sale date not announced yet"
