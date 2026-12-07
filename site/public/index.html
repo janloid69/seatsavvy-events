@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SeatSavvy Ticket Assist</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b0a0c%22/%3E%3Crect%20x%3D%229%22%20y%3D%2212%22%20width%3D%2236%22%20height%3D%2227%22%20rx%3D%223%22%20fill%3D%22%23b49be0%22%20transform%3D%22rotate%28-8%2027%2025%29%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2217%22%20width%3D%2236%22%20height%3D%2227%22%20rx%3D%223%22%20fill%3D%22%238cc8e6%22%20transform%3D%22rotate%28-4%2031%2030%29%22/%3E%3Crect%20x%3D%2217%22%20y%3D%2223%22%20width%3D%2238%22%20height%3D%2228%22%20rx%3D%223%22%20fill%3D%22%23ef5a4c%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2227%22%20width%3D%2230%22%20height%3D%2220%22%20rx%3D%222%22%20fill%3D%22%23e9b949%22/%3E%3Crect%20x%3D%2229%22%20y%3D%2231%22%20width%3D%2214%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%237a5a12%22%20stroke-width%3D%222%22/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SeatSavvy">
+<meta property="og:url" content="https://seatsavvy.site/">
+<meta property="og:title" content="SeatSavvy · Ticket Assistance PH">
+<meta property="og:description" content="Skip the queue stress. Request help for upcoming PH concerts, games and shows on Ticketnet, SM Tickets, Ticketmaster and Ticketmelon.">
+<meta property="og:image" content="https://seatsavvy.site/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SeatSavvy: Skip the queue stress. Ticket assistance for PH concerts, games and shows.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seatsavvy.site/og-image.png">
+<meta name="description" content="Skip the queue stress. Request help for upcoming PH concerts, games and shows on Ticketnet, SM Tickets, Ticketmaster and Ticketmelon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one narrow column, a 4-step flow; each event is a ticket stub with a perforated date edge. Single dark look matching the SeatSavvy logo. */
+:root{
+  --bg:#0b0a0c; --surface:#16141a; --surface-2:#201d25; --line:#2e2a35;
+  --fg:#f4f1ee; --muted:#a39ea8;
+  --red:#ef5a4c; --mustard:#e9b949; --sky:#8cc8e6; --lilac:#b49be0;
+  --ok:#6fd39a; --discord:#5865f2; --messenger:#0866ff;
+  --display:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:env(safe-area-inset-top,0px) calc(48px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto}
+header.top{display:flex;align-items:center;gap:12px;padding-block:20px 8px}
+.logo{width:44px;height:44px;flex:none}
+.brand{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.14em;color:var(--red);line-height:1}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:.04em;color:var(--muted);margin-top:4px}
+h1,h2{font-family:var(--display);font-weight:800;text-wrap:balance;margin:0;line-height:1.02;letter-spacing:.01em}
+h1{font-size:clamp(40px,11vw,60px);text-transform:uppercase}
+h1 em{font-style:normal;color:var(--mustard)}
+h2{font-size:30px;text-transform:uppercase}
+p{margin:0}
+.lede{color:var(--muted);max-width:52ch}
+.steps{display:flex;gap:6px;margin:20px 0 22px}
+.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--red)}
+.steps span:nth-child(2).on{background:var(--mustard)}
+.steps span:nth-child(3).on{background:var(--sky)}
+.steps span:nth-child(4).on{background:var(--lilac)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+section.view{display:flex;flex-direction:column;gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--red);flex:none;margin-top:2px}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.btn{appearance:none;border:0;border-radius:12px;padding:14px 18px;font:600 16px var(--body);cursor:pointer;background:var(--red);color:#1a0b09;text-align:center;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.discord{background:var(--discord);color:#fff}
+.btn.messenger{background:var(--messenger);color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible,.stub:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 160px}
+.note{border-left:3px solid var(--mustard);padding:10px 14px;background:var(--surface-2);border-radius:0 10px 10px 0;color:var(--muted);font-size:14px}
+.note strong{color:var(--fg)}
+.alert{border:1px solid var(--red);background:var(--surface-2);color:var(--fg);border-radius:12px;padding:12px 14px;font-size:14px}
+.tools{display:flex;flex-direction:column;gap:10px}
+.search{width:100%}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font:600 14px var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.list{display:flex;flex-direction:column;gap:12px}
+.stub{display:grid;grid-template-columns:76px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;width:100%}
+.stub:hover{border-color:var(--muted)}
+.stub[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.stub .date{background:var(--c,var(--mustard));color:#141016;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px;position:relative;font-family:var(--display);line-height:1}
+.stub .date::after{content:"";position:absolute;right:-5px;top:0;bottom:0;width:10px;background:radial-gradient(circle at 5px 8px,var(--bg) 4px,transparent 4.5px) 0 0/10px 16px repeat-y}
+.stub .mo{font-size:14px;font-weight:800;letter-spacing:.12em}
+.stub .d{font-size:34px;font-weight:900}
+.stub .more{font-family:var(--mono);font-size:10px;font-weight:700;margin-top:3px}
+.stub .info{padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stub .name{font-weight:700;font-size:16px;line-height:1.3}
+.stub .meta{color:var(--muted);font-size:13px}
+.sale{font-size:13px;font-weight:600;color:var(--mustard)}
+.sale.tba{color:var(--muted);font-weight:500}
+.fee{font-size:13px;color:var(--fg)}
+.fee b{font-weight:600}
+.fee span{color:var(--muted)}
+.fee-note{font-size:12px;color:var(--red)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:var(--muted)}
+.tag.cat{color:var(--fg)}
+.empty{color:var(--muted);text-align:center;padding:24px}
+.updated{font-family:var(--mono);font-size:11px;color:var(--muted)}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.hint{font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],input[type=search],input[type=number],input[type=tel],textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px;font:16px var(--body)}
+textarea{min-height:80px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:440px){.grid2{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:10px;padding:10px;font:600 15px var(--body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sky);color:#0b0a0c;border-color:var(--sky)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.picked{font-size:14px;color:var(--muted)}
+.picked b{color:var(--fg)}
+.err{color:var(--red);font-size:14px}
+pre.ticket{white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:14px;margin:0}
+ol.how{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--muted)}
+ol.how b{color:var(--fg)}
+.refbox{align-items:flex-start}
+.ref{font-family:var(--display);font-weight:900;font-size:56px;letter-spacing:.06em;color:var(--mustard);line-height:1;font-variant-numeric:tabular-nums;user-select:all}
+footer{margin-top:36px;color:var(--muted);font-size:12px;text-align:center}
+@media (prefers-reduced-motion:no-preference){section.view{animation:in .25s ease-out}@keyframes in{from{transform:translateY(6px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
+      <rect x="6" y="6" width="26" height="20" rx="2" fill="#b49be0" transform="rotate(-8 19 16)"/>
+      <rect x="9" y="10" width="26" height="20" rx="2" fill="#8cc8e6" transform="rotate(-4 22 20)"/>
+      <rect x="12" y="14" width="26" height="20" rx="2" fill="#ef5a4c"/>
+      <path d="M15 17h20v14H15z" fill="#e9b949"/>
+      <rect x="20" y="20" width="10" height="8" rx="2" fill="none" stroke="#7a5a12" stroke-width="1.3"/>
+    </svg>
+    <div class="brand">SEATSAVVY<small>Seat Savvy - RnR · Ticket assistance</small></div>
+  </header>
+
+  <div class="steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <!-- STEP 1: confirmation -->
+  <section class="view" id="v1">
+    <div class="alert" id="errorBanner" role="alert" hidden></div>
+    <h1>Skip the queue <em>stress.</em></h1>
+    <p class="lede">We help you secure tickets for concerts, games and shows in the Philippines. Before you choose an event, please confirm a few things.</p>
+    <div class="panel">
+      <span class="eyebrow">Before we start</span>
+      <label class="check"><input type="checkbox" id="c1"><span>I understand SeatSavvy is a <b>ticket assistance</b> service. We help during the sale but we can't guarantee seats.</span></label>
+      <label class="check"><input type="checkbox" id="c2"><span>I'll pay for my tickets myself through the official seller (Ticketnet, SM Tickets, Ticketmelon, Ticketmaster, etc.).</span></label>
+      <label class="check"><input type="checkbox" id="c3"><span>I'll stay reachable on sale day so the team can coordinate with me.</span></label>
+    </div>
+    <div class="panel">
+      <span class="eyebrow">Do you have a Discord account?</span>
+      <p class="lede" style="font-size:14px">With Discord, you get your own private ticket channel in our server.<span id="noDiscordHint"> No Discord? Send your request here and chat with us on Messenger instead.</span></p>
+      <div class="choice">
+        <button class="btn" id="yesDiscord" disabled>Yes, I have one</button>
+        <button class="btn ghost" id="noDiscord" disabled>No, use Messenger</button>
+      </div>
+      <div class="note" id="noDiscordNote" hidden><strong>No problem.</strong> You can create a free account at discord.com, then come back here. You can also message <b>Seat Savvy - RnR</b> on Facebook and we'll help you set it up.</div>
+    </div>
+  </section>
+
+  <!-- STEP 2: pick event -->
+  <section class="view" id="v2" hidden>
+    <div>
+      <span class="eyebrow">Step 2 of 4</span>
+      <h2>Pick your event</h2>
+    </div>
+    <div class="tools">
+      <input type="search" class="search" id="q" placeholder="Search artist, team or venue" aria-label="Search events">
+      <div class="chips" role="group" aria-label="Category" id="chips"></div>
+    </div>
+    <div class="list" id="list"><p class="empty">Loading events…</p></div>
+    <p class="fee-note" id="feeNote" hidden></p>
+    <p class="updated" id="updated"></p>
+    <div class="note">We only list events whose <strong>ticket sale hasn't opened yet</strong>. Don't see yours? Pick <strong>Other event</strong> at the bottom and type it in.</div>
+    <div class="row">
+      <button class="btn ghost" data-go="1">Back</button>
+      <button class="btn" id="toForm" disabled>Continue</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: details -->
+  <section class="view" id="v3" hidden>
+    <div>
+      <span class="eyebrow">Step 3 of 4</span>
+      <h2>Your request</h2>
+    </div>
+    <p class="picked" id="pickedLine"></p>
+    <form class="panel" id="form" novalidate>
+      <label class="f" id="otherWrap" hidden>Event name, date and venue<input type="text" id="otherEvent" maxlength="200" placeholder="e.g. Artist, Dec 10, MOA Arena"></label>
+      <label class="f">Your name<input type="text" id="fname" maxlength="80" autocomplete="name"></label>
+      <div class="stack" id="msgFields" hidden>
+        <label class="f">Facebook name<span class="hint">The name on the account you'll message us from.</span><input type="text" id="fbname" maxlength="80" autocomplete="off"></label>
+        <label class="f">Mobile number (optional)<span class="hint">Only if you'd like us to text or call you.</span><input type="tel" id="mobile" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="e.g. 0917 123 4567"></label>
+      </div>
+      <label class="f">Show date (if more than one)<span class="hint">Leave blank if there's only one show.</span><input type="text" id="showdate" maxlength="60" placeholder="e.g. Nov 7"></label>
+      <div class="field">
+        How many ticketing accounts will you use?
+        <span class="hint">Account 2 and 3 are optional.</span>
+        <div class="seg" id="acctSeg"><button type="button" aria-pressed="true" data-n="1">1</button><button type="button" aria-pressed="false" data-n="2">2</button><button type="button" aria-pressed="false" data-n="3">3</button></div>
+      </div>
+      <div id="accts" class="stack" style="gap:10px"></div>
+      <div class="note"><strong>Never type a password on this site.</strong> <span id="accessNote">Account access is arranged privately with our team inside your Discord ticket.</span></div>
+      <label class="f">Presale code (if applicable)<span class="hint">From a fan membership, Mastercard or artist sign-up. Leave blank if you don't have one.</span><input type="text" id="presale" maxlength="100" autocomplete="off" placeholder="e.g. EYEKONS2027"></label>
+      <label class="f">Number of tickets<input type="number" id="qty" min="1" max="8" value="2" inputmode="numeric"></label>
+      <label class="f">Preferred seats<span class="hint">Section, tier or price category.</span><input type="text" id="pref" maxlength="120" placeholder="e.g. VIP, Lower Box B"></label>
+      <div class="grid2">
+        <label class="f">Backup seats 1<input type="text" id="b1" maxlength="120" placeholder="e.g. Lower Box A"></label>
+        <label class="f">Backup seats 2<input type="text" id="b2" maxlength="120" placeholder="e.g. Upper Box"></label>
+      </div>
+      <label class="f">Notes<textarea id="notes" maxlength="500" placeholder="Seats together, aisle, PWD access, anything else"></textarea></label>
+      <p class="err" id="formErr" hidden></p>
+    </form>
+    <div class="row">
+      <button class="btn ghost" data-go="2">Back</button>
+      <button class="btn" id="toReview">Review request</button>
+    </div>
+  </section>
+
+  <!-- STEP 4: review + send -->
+  <section class="view" id="v4" hidden>
+    <div>
+      <span class="eyebrow">Step 4 of 4</span>
+      <h2 id="v4title">Open your ticket</h2>
+    </div>
+    <pre class="ticket" id="ticketText"></pre>
+    <button class="btn discord" id="connectBtn">Connect Discord &amp; open ticket</button>
+    <button class="btn messenger" id="sendBtn" hidden>Send request</button>
+    <p class="err" id="sendErr" hidden></p>
+    <div class="panel">
+      <span class="eyebrow">What happens next</span>
+      <ol class="how" id="howDiscord">
+        <li><b>Log in</b> with Discord and tap Authorize.</li>
+        <li>We <b>add you</b> to the SeatSavvy server.</li>
+        <li>Your <b>private ticket</b> opens with the details above, and you're taken straight to it.</li>
+      </ol>
+      <ol class="how" id="howMessenger" hidden>
+        <li><b>Send</b> your request. Our team gets it right away.</li>
+        <li>You get a <b>reference code</b>.</li>
+        <li><b>Message</b> Seat Savvy - RnR on Messenger with your code, and we'll take it from there.</li>
+      </ol>
+    </div>
+    <div class="row"><button class="btn ghost" data-go="3">Edit request</button></div>
+  </section>
+
+  <!-- DONE (Messenger path) -->
+  <section class="view" id="v5" hidden>
+    <div>
+      <span class="eyebrow">Request sent</span>
+      <h2>Now message us</h2>
+    </div>
+    <div class="panel refbox">
+      <span class="eyebrow">Your reference code</span>
+      <div class="ref" id="refCode">SS-0000</div>
+      <button class="btn ghost" id="copyRef" type="button">Copy code</button>
+    </div>
+    <a class="btn messenger" id="messengerBtn" href="#" target="_blank" rel="noopener" hidden>Message us on Messenger</a>
+    <div class="note" id="noMessengerLink" hidden>Message <strong>Seat Savvy - RnR</strong> on Facebook and send your code.</div>
+    <div class="panel">
+      <span class="eyebrow">What happens next</span>
+      <ol class="how">
+        <li><b>Copy</b> your code.</li>
+        <li><b>Message</b> Seat Savvy - RnR and send the code.</li>
+        <li>Our team already has your request and <b>replies there</b>.</li>
+      </ol>
+    </div>
+    <div class="row"><button class="btn ghost" id="again" type="button">Send another request</button></div>
+  </section>
+
+  <footer>Seat Savvy - RnR · Tickets &amp; Collectibles</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+
+// API-START (the preview page swaps this block for stand-ins)
+const api = {
+  config: () => fetch("/api/config", {cache:"no-store"}).then(r => r.json()),
+  events: () => fetch("/api/events", {cache:"no-store"}).then(r => r.json()),
+  async post(path, body){
+    try {
+      const r = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
+      return {ok: r.ok, data: await r.json().catch(() => ({}))};
+    } catch {
+      return {ok: false, data: {error: "We couldn't reach our server. Check your connection and try again."}};
+    }
+  },
+};
+const openDiscord = url => { location.href = url; };
+// API-END
+
+const today = new Date(); today.setHours(0,0,0,0);
+const MO = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const COL = {"Concert":"var(--mustard)","Sports":"var(--sky)","Festival":"var(--lilac)","Family & Shows":"var(--red)"};
+const state = { cat:"All", q:"", pick:null, n:1, mode:"discord", cfg:{messenger_enabled:false, messenger_url:""} };
+let events = [];
+
+// Error passed back from the server after Discord login
+const params = new URLSearchParams(location.search);
+const errorMsg = params.get("error");
+if (errorMsg) {
+  $("#errorBanner").textContent = params.get("error");
+  $("#errorBanner").hidden = false;
+  history.replaceState(null, "", location.pathname);
+}
+
+function go(n){
+  document.querySelectorAll("section.view").forEach(s => { s.hidden = s.id !== "v"+n; });
+  document.querySelectorAll(".steps span").forEach((s,i)=>s.classList.toggle("on", i<n));
+  if (n===3) renderForm();
+  if (n===4) renderTicket();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(+b.dataset.go)));
+
+// Step 1
+const checks = ["#c1","#c2","#c3"].map(s => $(s));
+checks.forEach(c => c.addEventListener("change", () => {
+  const ok = checks.every(x => x.checked);
+  $("#yesDiscord").disabled = !ok; $("#noDiscord").disabled = !ok;
+}));
+async function loadConfig(){
+  try { state.cfg = {...state.cfg, ...(await api.config())}; } catch { /* keep defaults */ }
+  const on = !!state.cfg.messenger_enabled;
+  $("#noDiscord").textContent = on ? "No, use Messenger" : "Not yet";
+  $("#noDiscordHint").hidden = !on;
+}
+$("#yesDiscord").addEventListener("click", () => { state.mode = "discord"; go(2); });
+$("#noDiscord").addEventListener("click", () => {
+  if (state.cfg.messenger_enabled) { state.mode = "messenger"; go(2); }
+  else $("#noDiscordNote").hidden = false;
+});
+
+// Step 2
+async function loadEvents(){
+  try {
+    const data = await api.events();
+    events = data.events.map(e => {
+      const p = e.dates.split("|");
+      return {...e, start: parse(p[0]), end: parse(p[p.length-1]), multi: p.length>1,
+              saleDate: e.sale && e.sale !== "TBA" ? parse(e.sale) : null};
+    }).filter(e => e.end >= today && (!e.saleDate || e.saleDate >= today))
+      .sort((a,b) => (a.saleDate||new Date(9e15)) - (b.saleDate||new Date(9e15)) || a.start - b.start);
+    if (data.updated) $("#updated").textContent = "Event list updated " + parse(data.updated).toLocaleDateString("en-PH",{month:"long",day:"numeric",year:"numeric"});
+  } catch (err) {
+    events = [];
+    $("#updated").textContent = "Couldn't load events. You can still pick Other event.";
+  }
+  const cats = ["All", ...new Set(events.map(e=>e.cat))];
+  $("#chips").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c==="All"}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  renderList();
+}
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  state.cat = b.dataset.c;
+  $("#chips").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  renderList();
+});
+$("#q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); renderList(); });
+
+function renderList(){
+  const list = events.filter(e => (state.cat==="All"||e.cat===state.cat) && (!state.q || (e.name+" "+e.venue+" "+e.seller).toLowerCase().includes(state.q)));
+  const html = list.map(e => `<button class="stub" style="--c:${COL[e.cat]||"var(--mustard)"}" aria-pressed="${state.pick===e.id}" data-id="${esc(e.id)}">
+      <span class="date"><span class="mo">${MO[e.start.getMonth()]}</span><span class="d">${e.start.getDate()}</span>${e.multi?'<span class="more">+ MORE</span>':''}</span>
+      <span class="info"><span class="name">${esc(e.name)}</span><span class="meta">${esc(e.label)} · ${esc(e.venue)}</span>
+      <span class="sale${e.saleDate?'':' tba'}">🎟 ${esc(e.saleLabel || "Sale date not announced yet")}</span>
+      ${e.fee ? `<span class="fee">Assistance fee <b>${esc(e.fee.label)}</b> <span>· only if successful</span></span>` : ""}
+      <span class="tags"><span class="tag cat">${esc(e.cat)}</span><span class="tag">${esc(e.seller)}</span></span></span></button>`).join("");
+  const other = `<button class="stub" style="--c:var(--line)" aria-pressed="${state.pick==="other"}" data-id="other"><span class="date" style="color:var(--fg)"><span class="d">+</span></span><span class="info"><span class="name">Other event</span><span class="meta">Type in an event that's not listed</span></span></button>`;
+  const empty = `<p class="empty">${events.length ? "No events match. Try another search." : "No upcoming ticket sales right now. Check back soon."}</p>`;
+  $("#list").innerHTML = (list.length ? html : empty) + other;
+  const feeNote = (events.find(x => x.fee && x.fee.note) || {}).fee?.note;
+  $("#feeNote").hidden = !feeNote;
+  if (feeNote) $("#feeNote").textContent = "* " + feeNote;
+}
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest(".stub"); if(!b) return;
+  state.pick = b.dataset.id;
+  $("#list").querySelectorAll(".stub").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  $("#toForm").disabled = false;
+});
+$("#toForm").addEventListener("click", () => go(3));
+
+// Step 3
+const picked = () => events.find(e=>e.id===state.pick);
+const isMessenger = () => state.mode === "messenger";
+function renderForm(){
+  const e = picked();
+  $("#otherWrap").hidden = state.pick!=="other";
+  $("#pickedLine").innerHTML = "Event: <b>" + esc(e ? e.name : "Other event") + "</b>";
+  $("#msgFields").hidden = !isMessenger();
+  $("#accessNote").textContent = isMessenger()
+    ? "Account access is arranged privately with our team on Messenger."
+    : "Account access is arranged privately with our team inside your Discord ticket.";
+  renderAccts();
+}
+function renderAccts(){
+  const keep = [...document.querySelectorAll("#accts input")].map(i=>i.value);
+  let h = "";
+  for (let i=1;i<=state.n;i++) h += `<label class="f">Account ${i}${i>1?' (optional)':''}<span class="hint">Account you're using on Ticketnet, SM Tickets, etc.</span><input type="text" id="acct${i}" maxlength="80" autocomplete="off" placeholder="e.g. juan.dc" value="${esc(keep[i-1]||"")}"></label>`;
+  $("#accts").innerHTML = h;
+}
+$("#acctSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  state.n = +b.dataset.n;
+  $("#acctSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  renderAccts();
+});
+$("#form").addEventListener("submit", e => e.preventDefault());
+const v = id => ($(id)?.value || "").trim();
+$("#toReview").addEventListener("click", () => {
+  const miss = [];
+  if (state.pick==="other" && !v("#otherEvent")) miss.push("event name");
+  if (!v("#fname")) miss.push("your name");
+  if (isMessenger() && !v("#fbname")) miss.push("Facebook name");
+  if (isMessenger() && !/^[0-9+()\- ]*$/.test(v("#mobile"))) miss.push("a valid mobile number");
+  if (!v("#acct1")) miss.push("Account 1");
+  if (!v("#pref")) miss.push("preferred seats");
+  const q = Number(v("#qty"));
+  if (!(q >= 1 && q <= 8)) miss.push("number of tickets (1–8)");
+  const err = $("#formErr");
+  if (miss.length){ err.textContent = "Please fill in: " + miss.join(", ") + "."; err.hidden = false; return; }
+  err.hidden = true; go(4);
+});
+
+// Step 4
+function payload(){
+  const accounts = [];
+  for (let i=1;i<=state.n;i++) accounts.push(v("#acct"+i));
+  const p = {
+    event_id: state.pick, other_event: state.pick==="other" ? v("#otherEvent") : "",
+    show_date: v("#showdate"), name: v("#fname"), accounts,
+    quantity: Number(v("#qty")) || 1, preferred: v("#pref"),
+    backup1: v("#b1"), backup2: v("#b2"), presale_code: v("#presale"), notes: v("#notes")
+  };
+  if (isMessenger()) { p.fb_name = v("#fbname"); p.mobile = v("#mobile"); }
+  return p;
+}
+function renderTicket(){
+  const e = picked(), p = payload(), m = isMessenger();
+  const lines = ["SEATSAVVY TICKET REQUEST", "", "Event: " + (e ? e.name : p.other_event)];
+  if (p.show_date || e) lines.push("Date: " + (p.show_date || e.label));
+  if (e) lines.push("Venue: " + e.venue, "Seller: " + e.seller, "Ticket sale: " + (e.saleLabel || "TBA"));
+  lines.push("", "Name: " + p.name);
+  if (m) { lines.push("Facebook: " + p.fb_name); if (p.mobile) lines.push("Mobile: " + p.mobile); }
+  lines.push("");
+  p.accounts.filter(Boolean).forEach((a,i) => lines.push(`Account ${i+1}: ${a}`));
+  if (p.presale_code) lines.push("Presale code: " + p.presale_code);
+  lines.push("", "Tickets: " + p.quantity, "Preferred seats: " + p.preferred);
+  if (e && e.fee) {
+    const q = Number(p.quantity) || 1, f = e.fee, peso = n => "\u20b1" + n.toLocaleString("en-PH");
+    const est = f.per === "ticket" && q > 1
+      ? ` (est. ${f.min === f.max ? peso(f.min*q) : peso(f.min*q) + "\u2013" + peso(f.max*q)} for ${q} tickets)` : "";
+    lines.push("Assistance fee: " + f.label + est + ", only if successful");
+    if (f.note) lines.push("Note: " + f.note);
+  }
+  if (p.backup1) lines.push("Backup seats 1: " + p.backup1);
+  if (p.backup2) lines.push("Backup seats 2: " + p.backup2);
+  if (p.notes) lines.push("", "Notes: " + p.notes);
+  $("#ticketText").textContent = lines.join("\n");
+  $("#v4title").textContent = m ? "Send your request" : "Open your ticket";
+  $("#connectBtn").hidden = m; $("#sendBtn").hidden = !m;
+  $("#howDiscord").hidden = m; $("#howMessenger").hidden = !m;
+  $("#sendErr").hidden = true;
+}
+async function submit(btn, label, path, onDone){
+  const err = $("#sendErr");
+  btn.disabled = true; btn.textContent = "Sending…"; err.hidden = true;
+  const {ok, data} = await api.post(path, payload());
+  if (ok && onDone(data)) return;
+  err.textContent = data.error || "Something went wrong. Please check your details and try again.";
+  err.hidden = false; btn.disabled = false; btn.textContent = label;
+}
+$("#connectBtn").addEventListener("click", () => submit($("#connectBtn"), "Connect Discord & open ticket", "/api/request",
+  data => { if (!data.next) return false; saveDraft(); openDiscord(data.next); return true; }));
+$("#sendBtn").addEventListener("click", () => submit($("#sendBtn"), "Send request", "/api/request-messenger",
+  data => { if (!data.ref) return false; showDone(data.ref, data.messenger_url || state.cfg.messenger_url); return true; }));
+
+// Done (Messenger path)
+function showDone(ref, url){
+  $("#refCode").textContent = ref;
+  $("#messengerBtn").hidden = !url;
+  if (url) $("#messengerBtn").href = url;
+  $("#noMessengerLink").hidden = !!url;
+  go(5);
+}
+$("#copyRef").addEventListener("click", async () => {
+  const btn = $("#copyRef");
+  try { await navigator.clipboard.writeText($("#refCode").textContent); btn.textContent = "Copied ✓"; }
+  catch {
+    const r = document.createRange(); r.selectNodeContents($("#refCode"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent = "Selected. Copy it now";
+  }
+});
+$("#again").addEventListener("click", () => location.reload());
+// Coming back from Discord with the browser's Back button: re-enable the button
+window.addEventListener("pageshow", e => {
+  if (e.persisted) { $("#connectBtn").disabled = false; $("#connectBtn").textContent = "Connect Discord & open ticket"; }
+});
+
+// Keep the client's answers if Discord login fails or is cancelled, so they don't start over.
+const DRAFT_KEY = "seatsavvy-draft";
+const DRAFT_FIELDS = ["otherEvent","fname","fbname","mobile","showdate","presale","qty","pref","b1","b2","notes"];
+function saveDraft(){
+  try {
+    const fields = {};
+    DRAFT_FIELDS.forEach(id => { const el = $("#"+id); if (el) fields[id] = el.value; });
+    for (let i=1;i<=state.n;i++) fields["acct"+i] = v("#acct"+i);
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({mode: state.mode, pick: state.pick, n: state.n, fields}));
+  } catch { /* storage unavailable: the client just fills the form again */ }
+}
+function takeDraft(){
+  try {
+    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
+    sessionStorage.removeItem(DRAFT_KEY);
+    return d;
+  } catch { return null; }
+}
+function restoreDraft(msg){
+  const d = takeDraft();
+  if (!d || !d.pick || !(d.pick === "other" || events.some(e => e.id === d.pick))) return;
+  checks.forEach(c => { c.checked = true; });
+  $("#yesDiscord").disabled = false; $("#noDiscord").disabled = false;
+  state.mode = d.mode === "messenger" ? "messenger" : "discord";
+  state.pick = d.pick;
+  state.n = Math.min(3, Math.max(1, Number(d.n) || 1));
+  $("#acctSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(Number(x.dataset.n) === state.n)));
+  renderList(); $("#toForm").disabled = false;
+  go(3);
+  Object.entries(d.fields || {}).forEach(([id, val]) => { const el = document.getElementById(id); if (el) el.value = val; });
+  go(4);
+  $("#errorBanner").hidden = true;
+  $("#sendErr").textContent = msg; $("#sendErr").hidden = false;
+}
+
+go(1);
+Promise.all([loadConfig(), loadEvents()]).then(() => { if (errorMsg) restoreDraft(errorMsg); });
+</script>
+</body>
+</html>

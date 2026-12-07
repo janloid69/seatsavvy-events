@@ -1,0 +1,23 @@
+# SeatSavvy website + Discord ticket bot on Cloudflare Workers.
+# Deployed automatically by Cloudflare (Workers Builds) when this folder changes on GitHub.
+name = "seatsavvy"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+# Keep the settings you enter in the Cloudflare dashboard when a new version deploys.
+keep_vars = true
+
+[observability]
+enabled = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "SeatSavvyStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SeatSavvyStore"]
