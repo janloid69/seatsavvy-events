@@ -103,13 +103,13 @@
     {
       "id": "minami-manila-2027",
       "name": "Minami: Timesick Traveler 2027 Tour in Manila",
-      "dates": "2027-03-12",
-      "label": "Mar 12, 2027",
+      "dates": "2027-03-13",
+      "label": "Mar 13, 2027",
       "venue": "SKYDOME, SM North EDSA, QC",
       "cat": "Concert",
-      "seller": "TBA",
-      "sale": "TBA",
-      "saleLabel": "Presented by PULP Live World (date per promoter listing; some outlets say Mar 13) · Sale date not confirmed yet"
+      "seller": "Ticketmaster PH",
+      "sale": "2027-01-16",
+      "saleLabel": "Presented by PULP Live World · General sale Jan 16, 2027, 12 PM (ticketmaster.ph)"
     },
     {
       "id": "exo-kase-silent-city-manila-2027",
@@ -143,17 +143,6 @@
       "seller": "TicketWorld",
       "sale": "TBA",
       "saleLabel": "TicketWorld waitlist open · Sale date not announced yet"
-    },
-    {
-      "id": "moulin-rouge-manila-2027",
-      "name": "Moulin Rouge! The Musical (Manila)",
-      "dates": "2027-05-04|2027-05-30",
-      "label": "May 4-30, 2027",
-      "venue": "The Theatre at Solaire, Parañaque",
-      "cat": "Family & Shows",
-      "seller": "TicketWorld",
-      "sale": "2026-12-07",
-      "saleLabel": "UnionBank presale Dec 1-4 · Waitlist sale Dec 5, 10 AM · General sale Dec 7, 10 AM"
     },
     {
       "id": "peter-hook-light-manila-2027",
