@@ -201,7 +201,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12px;text-align:center}
         <div class="seg" id="acctSeg"><button type="button" aria-pressed="true" data-n="1">1</button><button type="button" aria-pressed="false" data-n="2">2</button><button type="button" aria-pressed="false" data-n="3">3</button></div>
       </div>
       <div id="accts" class="stack" style="gap:10px"></div>
-      <div class="note"><strong>Never type a password on this site.</strong> <span id="accessNote">Account access is arranged privately with our team inside your Discord ticket.</span></div>
+      <div class="note"><strong>Please provide CORRECT details here.</strong> <span id="accessNote">Account access is arranged privately with our team inside your Discord ticket.</span></div>
       <label class="f">Presale code (if applicable)<span class="hint">From a fan membership, Mastercard or artist sign-up. Leave blank if you don't have one.</span><input type="text" id="presale" maxlength="100" autocomplete="off" placeholder="e.g. EYEKONS2027"></label>
       <label class="f">Number of tickets<input type="number" id="qty" min="1" max="8" value="2" inputmode="numeric"></label>
       <label class="f">Preferred seats<span class="hint">Section, tier or price category.</span><input type="text" id="pref" maxlength="120" placeholder="e.g. VIP, Lower Box B"></label>
@@ -400,7 +400,7 @@ function renderForm(){
 function renderAccts(){
   const keep = [...document.querySelectorAll("#accts input")].map(i=>i.value);
   let h = "";
-  for (let i=1;i<=state.n;i++) h += `<label class="f">Account ${i}${i>1?' (optional)':''}<span class="hint">Account you're using on Ticketnet, SM Tickets, etc.</span><input type="text" id="acct${i}" maxlength="80" autocomplete="off" placeholder="e.g. juan.dc" value="${esc(keep[i-1]||"")}"></label>`;
+  for (let i=1;i<=state.n;i++) h += `<label class="f">Account ${i}${i>1?' (optional)':''}<span class="hint">Account you're using on Ticketnet, SM Tickets, etc.</span><input type="text" id="acct${i}" maxlength="80" autocomplete="off" placeholder="username:password" value="${esc(keep[i-1]||"")}"></label>`;
   $("#accts").innerHTML = h;
 }
 $("#acctSeg").addEventListener("click", e => {
