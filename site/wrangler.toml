@@ -1,6 +1,6 @@
 # SeatSavvy website + Discord ticket bot on Cloudflare Workers.
 # Deployed automatically by Cloudflare (Workers Builds) when this folder changes on GitHub.
-name = "seatsavvy"
+name = "seatsavvy-events"
 main = "src/worker.js"
 compatibility_date = "2025-09-01"
 

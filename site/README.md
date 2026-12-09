@@ -13,13 +13,13 @@ Cloudflare redeploys it automatically whenever this folder changes on GitHub. Th
 ### 1. Create the Worker from this repo
 Cloudflare dashboard → **Workers & Pages** → **Create** → **Import a repository** → GitHub →
 `janloid69/seatsavvy-events`.
-- Project name: **seatsavvy**
+- Project name: **seatsavvy-events**
 - Root directory (under advanced/build settings): **site**
 - Build command: leave empty. Deploy command: `npx wrangler deploy`
 - Optional: build watch paths `site/*`, so updates to events.json don't trigger rebuilds.
 
 ### 2. Add the settings
-Worker **seatsavvy** → **Settings** → **Variables and Secrets** → **Add** (copy the values from
+Worker **seatsavvy-events** → **Settings** → **Variables and Secrets** → **Add** (copy the values from
 `.env` on the old PC):
 
 | Name | Type | Where to find it |
@@ -40,7 +40,7 @@ Click **Deploy** after saving.
 ### 3. Point seatsavvy.site at the Worker
 1. Cloudflare → seatsavvy.site → **DNS** → delete the `seatsavvy.site` record that points to the tunnel
    (`…cfargotunnel.com`).
-2. Worker **seatsavvy** → **Settings** → **Domains & Routes** → **Add** → **Custom domain** → `seatsavvy.site`.
+2. Worker **seatsavvy-events** → **Settings** → **Domains & Routes** → **Add** → **Custom domain** → `seatsavvy.site`.
 
 ### 4. Discord Developer Portal
 - **General Information → Interactions Endpoint URL**: `https://seatsavvy.site/interactions` → Save.
@@ -57,6 +57,6 @@ Open `https://seatsavvy.site/api/status`. It should show `"bot_ready": true`, `"
 ## Notes
 - The bot shows as **offline** in Discord. That's expected: it no longer keeps a live connection.
   Tickets, the Close button and Messenger requests all still work.
-- Logs: Worker **seatsavvy** → **Logs** (Observability).
+- Logs: Worker **seatsavvy-events** → **Logs** (Observability).
 - Ticket numbers continue after the highest `web-`/`msg-` channel still in the server, or from
   `TICKET_START` if that's higher.
