@@ -441,13 +441,22 @@ function hexToBytes(hex) {
 async function verifyDiscord(request, publicKey, body) {
   const sig = request.headers.get("X-Signature-Ed25519");
   const ts = request.headers.get("X-Signature-Timestamp");
-  if (!sig || !ts || !/^[0-9a-f]{64}$/.test(publicKey) || !/^[0-9a-f]{128}$/i.test(sig)) return false;
-  try {
-    const key = await crypto.subtle.importKey("raw", hexToBytes(publicKey), { name: "Ed25519" }, false, ["verify"]);
-    return await crypto.subtle.verify("Ed25519", key, hexToBytes(sig), new TextEncoder().encode(ts + body));
-  } catch {
+  if (!/^[0-9a-f]{64}$/.test(publicKey)) {
+    log("Interactions: DISCORD_PUBLIC_KEY is missing or not a 64-character key. Add it in Cloudflare settings.");
     return false;
   }
+  if (!sig || !ts || !/^[0-9a-f]{128}$/i.test(sig)) return false;
+  const data = new TextEncoder().encode(ts + body);
+  // Standard name first; older Workers runtimes only know the NODE-ED25519 name.
+  for (const alg of [{ name: "Ed25519" }, { name: "NODE-ED25519", namedCurve: "NODE-ED25519" }]) {
+    try {
+      const key = await crypto.subtle.importKey("raw", hexToBytes(publicKey), alg, false, ["verify"]);
+      return await crypto.subtle.verify(alg, key, hexToBytes(sig), data);
+    } catch (err) {
+      log(`Interactions: ${alg.name} verify unavailable (${err && err.message}), trying next`);
+    }
+  }
+  return false;
 }
 
 async function handleInteraction(request, cfg, store, ctx) {
