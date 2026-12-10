@@ -13,6 +13,17 @@
       "saleLabel": "UP vs FEU · Game 1 Dec 13, 6 PM (MOA) · Game 2 Dec 16, 6 PM & Game 3 if needed Dec 19 (Araneta) · Finals ticket sale not announced yet"
     },
     {
+      "id": "born-to-shine-finale-concert-2027",
+      "name": "Born to Shine (GMA series) Finale Concert & Fan Meet",
+      "dates": "2027-01-08",
+      "label": "Jan 8, 2027",
+      "venue": "SKYDOME, SM North EDSA, QC",
+      "cat": "Concert",
+      "seller": "Ticketmaster PH",
+      "sale": "2026-12-15",
+      "saleLabel": "Series finale concert & fan meet with Zephanie & Yumi · General sale Dec 15 (Ticketmaster PH)"
+    },
+    {
       "id": "philippine-womens-open-2027",
       "name": "Philippine Women's Open 2027 (WTA 125 tennis)",
       "dates": "2027-01-25|2027-01-30",
