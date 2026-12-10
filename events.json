@@ -167,6 +167,17 @@
       "saleLabel": "Sale date not announced yet"
     },
     {
+      "id": "movements-manila-2027",
+      "name": "Movements: Happier Now Tour (Manila)",
+      "dates": "2027-07-23",
+      "label": "Jul 23, 2027",
+      "venue": "123 Block, Mandaluyong",
+      "cat": "Concert",
+      "seller": "TBA",
+      "sale": "TBA",
+      "saleLabel": "Sale date not announced yet"
+    },
+    {
       "id": "alikabok-musical-2027",
       "name": "Alikabok: The Ryan Cayabyab Musical (Full House Theater Company)",
       "dates": "2027-08-01|2027-08-31",
