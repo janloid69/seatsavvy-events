@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "events": [
     {
       "id": "born-to-shine-finale-concert-2027",
@@ -30,9 +30,9 @@
       "label": "Jan 30-31, 2027",
       "venue": "Philippine Sports Stadium, Bulacan",
       "cat": "Concert",
-      "seller": "PULP Tickets (pulptickets.com)",
+      "seller": "PULP Tickets (pulptickets.com) / SM Tickets outlets",
       "sale": "2026-12-20",
-      "saleLabel": "Presented by PULP Live World · Fan club presale application Dec 7-11 · UAENA 9th fan club presale Dec 19, 10 AM-10 PM · General sale Dec 20, 12 PM"
+      "saleLabel": "Presented by PULP Live World · UAENA 9th fan club presale Dec 19, 10 AM-10 PM (PULP Tickets) · General sale Dec 20, 12 PM (PULP Tickets & SM Tickets outlets)"
     },
     {
       "id": "queen-flash-manila-2027",
@@ -154,6 +154,17 @@
       "seller": "TBA",
       "sale": "TBA",
       "saleLabel": "Sale date not announced yet"
+    },
+    {
+      "id": "rep-tinkerbell-2027",
+      "name": "Repertory Philippines (REP Theater for Young Audiences): Tinkerbell",
+      "dates": "2027-08-01|2027-12-31",
+      "label": "Aug-Dec 2027 (exact dates TBA)",
+      "venue": "REP Eastwood Theater, QC",
+      "cat": "Family & Shows",
+      "seller": "Repertory Philippines",
+      "sale": "TBA",
+      "saleLabel": "Original children's musical · REP 2027 season passes on sale from Dec 10 · Single-ticket sale date not announced yet"
     },
     {
       "id": "and-juliet-manila-2027",
