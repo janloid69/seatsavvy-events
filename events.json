@@ -10,7 +10,7 @@
       "cat": "Concert",
       "seller": "SM Tickets / Ticketmaster PH",
       "sale": "2026-12-15",
-      "saleLabel": "Series finale concert & fan meet with Zephanie & Yumi, 7 PM · General sale Dec 15 (SM Ticketmaster)"
+      "saleLabel": "Series finale concert & fan meet with Zephanie & Yumi, 7 PM · General sale Dec 15 (SM Ticketmaster; time not announced)"
     },
     {
       "id": "philippine-womens-open-2027",
@@ -33,6 +33,17 @@
       "seller": "PULP Tickets (pulptickets.com) / SM Tickets outlets",
       "sale": "2026-12-20",
       "saleLabel": "Presented by PULP Live World · UAENA 9th fan club presale Dec 19, 10 AM-10 PM (PULP Tickets) · General sale Dec 20, 12 PM (PULP Tickets & SM Tickets outlets)"
+    },
+    {
+      "id": "spring-awakening-rerun-2027",
+      "name": "Spring Awakening (The Sandbox Collective, limited rerun)",
+      "dates": "2027-02-01|2027-02-28",
+      "label": "Feb 2027 (exact dates TBA)",
+      "venue": "The Black Box, The Proscenium Theater, Rockwell, Makati",
+      "cat": "Family & Shows",
+      "seller": "TBA",
+      "sale": "TBA",
+      "saleLabel": "Ticket details to be announced · Sale date not announced yet"
     },
     {
       "id": "queen-flash-manila-2027",
