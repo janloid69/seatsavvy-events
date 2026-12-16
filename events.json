@@ -2,6 +2,17 @@
   "updated": "2026-12-17",
   "events": [
     {
+      "id": "lalala-fest-manila-2027",
+      "name": "LaLaLa Fest Manila 2027 (Olivia Dean, Jungle, Marquise, BINI & more)",
+      "dates": "2027-01-14",
+      "label": "Jan 14, 2027",
+      "venue": "Philippine Arena, Bulacan",
+      "cat": "Festival",
+      "seller": "Ticketmelon",
+      "sale": "2026-12-19",
+      "saleLabel": "Presented by Wilbros Live · Original sale (Oct 17) sold out · FINAL ticket release Dec 19, 12 PM (Ticketmelon)"
+    },
+    {
       "id": "philippine-womens-open-2027",
       "name": "Philippine Women's Open 2027 (WTA 125 tennis)",
       "dates": "2027-01-25|2027-01-30",
