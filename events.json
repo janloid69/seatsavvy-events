@@ -134,6 +134,17 @@
       "saleLabel": "Presented by PULP Live World · EXO-L presale registration Dec 15-18 (Weverse) · EXO-L presale Jan 22, 11 AM-11 PM · General sale Jan 24, 2027, 2 PM (TicketNet)"
     },
     {
+      "id": "broken-social-scene-manila-2027",
+      "name": "Broken Social Scene (Manila)",
+      "dates": "2027-03-24",
+      "label": "Mar 24, 2027",
+      "venue": "The Filinvest Tent, Alabang, Muntinlupa",
+      "cat": "Concert",
+      "seller": "Tickelo",
+      "sale": "2026-12-19",
+      "saleLabel": "Presented by Karpos Live · General sale Dec 19, 12 PM (Tickelo) · P4,450 standing"
+    },
+    {
       "id": "frozen-musical-manila-2027",
       "name": "Disney's Frozen The Broadway Musical (Manila)",
       "dates": "2027-04-01|2027-04-30",
